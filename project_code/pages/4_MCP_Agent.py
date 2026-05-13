@@ -124,13 +124,13 @@ if not openai_key:
 if not st.session_state.mcp_server_url:
     st.markdown("""
     <div class="info-banner">
-        Enter your MCP server URL to connect. The API key is optional and only
-        required for servers that use Authorization headers (e.g. Zapier MCP).
+        Enter your MCP server URL to connect. Use an API key for servers that
+        require Authorization headers (e.g. Zapier MCP).
     </div>
     """, unsafe_allow_html=True)
 
     server_url = st.text_input("MCP Server URL", placeholder="https://your-mcp-server.com")
-    mcp_api_key = st.text_input("MCP API Key (optional)", type="password", placeholder="leave blank if not required")
+    mcp_api_key = st.text_input("MCP API Key", type="password")
 
     if st.button("Connect to MCP Server"):
         if server_url and (server_url.startswith("http://") or server_url.startswith("https://")):
