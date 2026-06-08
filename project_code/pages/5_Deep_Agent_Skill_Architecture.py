@@ -455,8 +455,55 @@ def read_pdf(filename: str) -> str:
         return f"Error reading PDF: {type(e).__name__}: {e}"
 
 
+@tool
+def create_pdf(filename: str, markdown_text: str) -> str:
+    """Create a PDF (.pdf) in the workspace from Markdown — headings, **bold**/
+    *italic*, links, ordered/unordered/nested lists, and tables. Rendered via
+    Markdown -> HTML -> fpdf2 (pure-Python, no system dependencies)."""
+    try:
+        import markdown as _md
+        from fpdf import FPDF
+
+        if not filename.lower().endswith(".pdf"):
+            filename += ".pdf"
+        path = _ws_path(filename)
+
+        def _norm(s: str) -> str:
+            # fpdf2 core fonts are latin-1 only — normalize common unicode, drop the rest
+            for k, v in {"—": "-", "–": "-", "‘": "'", "’": "'",
+                         "“": '"', "”": '"', "…": "...", "•": "-"}.items():
+                s = s.replace(k, v)
+            return s.encode("latin-1", "replace").decode("latin-1")
+
+        html = _md.markdown(_norm(markdown_text),
+                            extensions=["tables", "fenced_code", "sane_lists"])
+        # fpdf2's HTML renderer styles <b>/<i>; map Markdown's <strong>/<em>
+        html = (html.replace("<strong>", "<b>").replace("</strong>", "</b>")
+                    .replace("<em>", "<i>").replace("</em>", "</i>"))
+
+        def _build(use_html):
+            pdf = FPDF()
+            pdf.set_auto_page_break(auto=True, margin=15)
+            pdf.add_page()
+            pdf.set_font("Helvetica", size=11)
+            if use_html:
+                pdf.write_html(html)
+            else:  # fallback: still produce a readable PDF if HTML rendering fails
+                pdf.multi_cell(0, 6, _norm(markdown_text), new_x="LMARGIN", new_y="NEXT")
+            return pdf
+
+        try:
+            pdf = _build(True)
+        except Exception:
+            pdf = _build(False)
+        pdf.output(path)
+        return f"Created '{os.path.basename(path)}'."
+    except Exception as e:
+        return f"Error creating PDF: {type(e).__name__}: {e}"
+
+
 WORKSPACE_TOOLS = [create_excel, read_spreadsheet, analyze_data,
-                   create_word, read_document, read_pdf]
+                   create_word, read_document, read_pdf, create_pdf]
 
 
 # =============================================================================
@@ -472,9 +519,12 @@ SYSTEM_PROMPT = (
     "EXACT filenames — never invent one. If the user says 'the file/sheet/document' and exactly "
     "one matches, use it. If unsure what exists, call `ls`.\n"
     "3. When the task context includes a 'Skill loaded' block, FOLLOW those instructions.\n"
-    "4. Use the dedicated tools to read or produce Office files: create_excel, read_spreadsheet, "
-    "analyze_data, create_word, read_document, read_pdf. Pass plain filenames; created files are "
-    "saved to the workspace and offered as downloads.\n"
+    "4. Use the dedicated tools to read or create files: create_excel + read_spreadsheet/analyze_data "
+    "for spreadsheets, create_word/read_document for Word & text, and read_pdf/create_pdf for PDFs. "
+    "You can CREATE .xlsx, .docx and .pdf. If the user asks for a format you have NO tool for (e.g. "
+    "PowerPoint/.pptx), do NOT fake it or write it with write_file — clearly tell them you can't "
+    "create that format and offer the closest supported one (.docx, .xlsx, or .pdf). Pass plain "
+    "filenames; created files are saved to the workspace and offered as downloads.\n"
     "5. CARRY THE TASK TO COMPLETION IN THIS SAME TURN. Never end your turn by only describing a "
     "plan or saying things like 'next I will…' / 'I will now create…'. If the request needs a file, "
     "you MUST actually call the create tool and confirm the file was created BEFORE you reply with "
@@ -581,6 +631,8 @@ def _tool_event(name, args):
         return f"Creating Excel workbook: {fn or 'workbook.xlsx'}"
     if name == "create_word":
         return f"Writing Word document: {fn or 'document.docx'}"
+    if name == "create_pdf":
+        return f"Writing PDF: {fn or 'document.pdf'}"
     if name == "read_pdf":
         return f"Reading PDF{f': {fn}' if fn else ''}"
     if name == "read_spreadsheet":
