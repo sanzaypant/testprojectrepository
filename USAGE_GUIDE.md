@@ -1,7 +1,7 @@
 # Usage Guide
 
 End-to-end instructions for running the LLM Bootcamp project locally with
-Visual Studio Code, navigating the four scenarios, and troubleshooting
+Visual Studio Code, navigating the five scenarios, and troubleshooting
 the common issues.
 
 ---
@@ -55,12 +55,13 @@ You will automatically be directed to the **"Home"** page of the LLM project.
 # Exploring the Projects
 
 The **"Home"** page contains information about all available projects. On
-the **left sidebar**, you will see four projects:
+the **left sidebar**, you will see five projects:
 
 1. **Basic Chatbot**
 2. **Chatbot Agent**
-3. **Chat with your Data**
+3. **RAG — Retrieval-Augmented Generation**
 4. **MCP Agent**
+5. **Deep Agent Skill Architecture**
 
 ![Home page sidebar](https://files.cdn.thinkific.com/file_uploads/1131165/images/21a/d9d/877/1776786261602.png)
 
@@ -147,11 +148,11 @@ The Chatbot Agent can search the web in real-time. Try these queries:
   - "What are the best resources to learn about RAG?"
   - "Recommend courses for learning AI agents"
 
-## 3. Chat with your Data
+## 3. RAG — Retrieval-Augmented Generation
 
 ### Setup Instructions
 
-1. Navigate to the **"Chat with your Data"** page from the sidebar.
+1. Navigate to the **"RAG"** page from the sidebar.
 
    ![Chat with your Data page](https://files.cdn.thinkific.com/file_uploads/1131165/images/fac/a0f/d4d/1776787053557.png)
 
@@ -239,6 +240,91 @@ queries:
   - "Search for information and save it to my notes"
   - "Find recent articles about AI and create a summary"
   - "Get weather forecast and add it to my calendar"
+
+## 5. Deep Agent Skill Architecture
+
+### Setup Instructions
+
+1. Navigate to the **"Deep Agent Skill Architecture"** page from the sidebar.
+2. Make sure your **OpenAI API Key** is saved on the Home page.
+3. (Optional) Upload a file to the workspace — `.xlsx`, `.csv`, `.pdf`,
+   `.docx`, or `.txt` — using the uploader near the top of the page.
+4. Type a request in the chat box and press **Enter**.
+
+The Deep Agent is built on the **deepagents** harness. It plans its work
+(you can expand **"Agent plan (todos)"** to watch the plan), reads and writes
+files in a private workspace, and loads **Skills** on demand. The four
+bundled skills are shown in the left sidebar:
+
+- **Excel spreadsheet** — create and read `.xlsx` workbooks.
+- **Word document** — create and read `.docx` documents.
+- **PDF extract** — pull text out of uploaded PDFs.
+- **Data analysis** — summary statistics for CSV/Excel data.
+
+Any file the agent creates appears under **"Workspace files"** with a
+**Download** button.
+
+### Example Queries
+
+- **Create files:**
+  - "Build an Excel file with a 'Budget' sheet: Category, Planned, Actual for
+    Rent, Food, and Transport."
+  - "Write a one-page Word report titled 'Project Update' with sections for
+    Overview, Progress, and Next Steps."
+- **Work with uploads:**
+  - "Summarize the PDF I uploaded and list the key points with page numbers."
+  - "Analyze the CSV I uploaded — give me the statistics and flag any missing
+    values."
+  - "Read the uploaded spreadsheet and turn the totals into a Word summary."
+- **Multi-step tasks:**
+  - "Extract the figures from this PDF and put them into an Excel sheet."
+  - "Analyze this dataset, then write a short Word report of the findings."
+
+> **Note:** The first message may take a little longer while the agent plans
+> and loads the relevant skill. Each created file can be downloaded from the
+> **Workspace files** panel.
+
+### Adding your own Skill
+
+Skills are **plug-and-play** — just drop a folder into `project_code/skills/`
+and the app handles the rest. No code changes are needed for skills that use the
+tools the agent already has.
+
+1. **Create the folder + file:**
+   `project_code/skills/<your-skill-name>/SKILL.md`
+
+2. **Write `SKILL.md`** — YAML frontmatter (`name` + `description`) followed by
+   markdown instructions:
+
+   ```markdown
+   ---
+   name: my-skill
+   description: One or two sentences saying exactly what this skill does and WHEN
+     to use it. Be specific — this text is what the agent matches against the
+     user's request, so include the key words people would use.
+   ---
+
+   # My Skill
+
+   Step-by-step instructions the agent should follow for this kind of task,
+   including which tools to call (e.g. `create_word`, `read_pdf`, or the built-in
+   `write_file` / `read_file`).
+   ```
+
+3. **Restart** the app (`Ctrl+C`, then `streamlit run Home.py`) — or just reload
+   the page in a fresh session.
+
+That's it. The skill will automatically:
+
+- appear in the **Skills** panel (click it to read its instructions),
+- be discovered by the deepagents backend,
+- get routed to the matching request (based on its `description`), and
+- load into the agent's context when relevant — you'll see `📖 Loaded skill:
+  <your-skill-name>` in the **Steps it took** panel.
+
+> **Tip — the `description` matters most.** Matching is driven by the words in
+> your `description`, so make it specific (mention the file types, actions, and
+> terms users will say).
 
 ---
 

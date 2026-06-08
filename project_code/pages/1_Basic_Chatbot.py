@@ -29,7 +29,11 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
     html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    #MainMenu, footer, header { visibility: hidden; }
+    #MainMenu, footer { visibility: hidden; }
+    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
+       arrow is always reachable */
+    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
+    [data-testid="stAppDeployButton"] { display: none !important; }
     .stApp { background-color: #ffffff; }
     .block-container {
         padding-top: 2rem !important;
