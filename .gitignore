@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+project_code/.venv/
+venv/
+env/
+
+# Runtime workspace / scratch (uploaded + generated files, logs)
+tmp/
+project_code/tmp/
+
+# Streamlit / OS
+.DS_Store
+.streamlit/secrets.toml
+
+# Claude Code local config
+.claude/

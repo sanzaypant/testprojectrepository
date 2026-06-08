@@ -13,7 +13,7 @@ from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.vectorstores import FAISS
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 # =============================================================================
@@ -21,7 +21,7 @@ from langchain.text_splitter import RecursiveCharacterTextSplitter
 # =============================================================================
 
 st.set_page_config(
-    page_title="Chat with your Data",
+    page_title="RAG — Retrieval-Augmented Generation",
     page_icon=None,
     layout="centered"
 )
@@ -30,7 +30,11 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
     html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    #MainMenu, footer, header { visibility: hidden; }
+    #MainMenu, footer { visibility: hidden; }
+    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
+       arrow is always reachable */
+    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
+    [data-testid="stAppDeployButton"] { display: none !important; }
     .stApp { background-color: #ffffff; }
     .block-container {
         padding-top: 2rem !important;
@@ -75,7 +79,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown('<div class="page-title">RAG — Chat with your Data</div>', unsafe_allow_html=True)
+st.markdown('<div class="page-title">RAG — Retrieval-Augmented Generation</div>', unsafe_allow_html=True)
 st.markdown('<div class="page-caption">Upload PDF documents and ask questions about their content.</div>', unsafe_allow_html=True)
 st.markdown('<hr class="divider">', unsafe_allow_html=True)
 
@@ -123,7 +127,7 @@ else:
 # =============================================================================
 
 with st.sidebar:
-    st.markdown("**RAG — Chat with your Data**")
+    st.markdown("**RAG — Retrieval-Augmented Generation**")
     st.caption("Ask questions grounded in your uploaded documents.")
     st.divider()
     if st.button("Clear chat"):

@@ -13,7 +13,7 @@ import os
 
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 
 _MD_LINK = re.compile(r"\[([^\]]*)\]\(([^)]*)\)")
 
@@ -55,7 +55,11 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
     html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    #MainMenu, footer, header { visibility: hidden; }
+    #MainMenu, footer { visibility: hidden; }
+    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
+       arrow is always reachable */
+    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
+    [data-testid="stAppDeployButton"] { display: none !important; }
     .stApp { background-color: #ffffff; }
     .block-container {
         padding-top: 2rem !important;
@@ -180,7 +184,7 @@ if not st.session_state.agent:
         ),
     )
 
-    st.session_state.agent = create_react_agent(llm, [search_tool])
+    st.session_state.agent = create_agent(llm, tools=[search_tool])
 
 
 # =============================================================================

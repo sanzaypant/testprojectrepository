@@ -14,7 +14,7 @@ import nest_asyncio
 nest_asyncio.apply()
 
 from langchain_mcp_adapters.client import MultiServerMCPClient
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 
 
@@ -32,7 +32,11 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
     html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    #MainMenu, footer, header { visibility: hidden; }
+    #MainMenu, footer { visibility: hidden; }
+    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
+       arrow is always reachable */
+    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
+    [data-testid="stAppDeployButton"] { display: none !important; }
     .stApp { background-color: #ffffff; }
     .block-container {
         padding-top: 2rem !important;
@@ -191,7 +195,7 @@ if not st.session_state.mcp_agent:
             client = MultiServerMCPClient({"server": server_cfg})
             tools = await client.get_tools()
             llm = ChatOpenAI(model="gpt-4o", temperature=0)
-            return create_react_agent(llm, tools)
+            return create_agent(llm, tools=tools)
 
         try:
             st.session_state.mcp_agent = asyncio.get_event_loop().run_until_complete(init_agent())

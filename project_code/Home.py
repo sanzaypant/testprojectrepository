@@ -11,7 +11,8 @@ import streamlit as st
 st.set_page_config(
     page_title="LLM Bootcamp Project",
     page_icon=None,
-    layout="centered"
+    layout="centered",
+    initial_sidebar_state="expanded"
 )
 
 # ============================================================================
@@ -26,7 +27,14 @@ st.markdown("""
         font-family: 'Inter', sans-serif;
     }
 
-    #MainMenu, footer, header { visibility: hidden; }
+    #MainMenu, footer { visibility: hidden; }
+    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
+       arrow is always reachable */
+    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
+    [data-testid="stAppDeployButton"] { display: none !important; }
+    /* keep the sidebar expand control reachable even with the header hidden */
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="collapsedControl"] { visibility: visible !important; }
 
     .stApp { background-color: #ffffff; }
 
@@ -197,7 +205,7 @@ if "tavily_key" not in st.session_state:
 # HERO
 # ============================================================================
 
-st.markdown('<div class="page-title">AI Chatbot Platform</div>', unsafe_allow_html=True)
+st.markdown('<div class="page-title">AI Chatbot </div>', unsafe_allow_html=True)
 st.markdown('<div class="page-sub">Hands-on modules exploring core LLM application patterns — from basic inference to retrieval-augmented generation and tool use.</div>', unsafe_allow_html=True)
 
 # Info banner
@@ -278,20 +286,26 @@ modules = [
     {
         "num": "02",
         "title": "Search-Enabled Chat",
-        "desc": "Extends base chat with live web search via Tavily, enabling access to current information.",
+        "desc": "Extends base chat with live web search via Tavily, enabling access to current information from the web",
         "page": "pages/2_Chatbot_Agent.py"
     },
     {
         "num": "03",
         "title": "RAG — Retrieval-Augmented Generation",
         "desc": "Upload documents and query them using semantic search. Grounds model responses in your own sources.",
-        "page": "pages/3_Chat_with_your_Data.py"
+        "page": "pages/3_RAG.py"
     },
     {
         "num": "04",
-        "title": "MCP Chatbot",
+        "title": "MCP Agent",
         "desc": "Tool-use via the Model Context Protocol. Connects the model to structured external services and APIs.",
         "page": "pages/4_MCP_Agent.py"
+    },
+    {
+        "num": "05",
+        "title": "Deep Agent Skill Architecture",
+        "desc": "A deepagents harness with planning, a workspace filesystem, and progressively-disclosed Skills — Excel, Word, PDF, and data analysis.",
+        "page": "pages/5_Deep_Agent_Skill_Architecture.py"
     },
 ]
 
