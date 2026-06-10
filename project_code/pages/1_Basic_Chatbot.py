@@ -8,6 +8,7 @@ Basic Chatbot with LangGraph
 
 import streamlit as st
 from langchain_openai import ChatOpenAI
+from utils.styles import apply_base_css
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
@@ -25,58 +26,7 @@ st.set_page_config(
     layout="centered"
 )
 
-st.markdown("""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    #MainMenu, footer { visibility: hidden; }
-    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
-       arrow is always reachable */
-    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
-    [data-testid="stAppDeployButton"] { display: none !important; }
-    .stApp { background-color: #ffffff; }
-    .block-container {
-        padding-top: 2rem !important;
-        padding-bottom: 1rem !important;
-        max-width: 860px !important;
-    }
-    .page-title {
-        font-size: 1.4rem;
-        font-weight: 600;
-        color: #111111;
-        margin-bottom: 0.2rem;
-        letter-spacing: -0.02em;
-    }
-    .page-caption {
-        font-size: 0.85rem;
-        color: #6b7280;
-        margin-bottom: 1.25rem;
-    }
-    .divider {
-        border: none;
-        border-top: 1px solid #e5e7eb;
-        margin: 0 0 1.25rem;
-    }
-    .info-banner {
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        border-radius: 8px;
-        padding: 0.65rem 1rem;
-        font-size: 0.82rem;
-        color: #1d4ed8;
-        margin-bottom: 1.25rem;
-    }
-    .warn-banner {
-        background: #fffbeb;
-        border: 1px solid #fcd34d;
-        border-radius: 8px;
-        padding: 0.65rem 1rem;
-        font-size: 0.82rem;
-        color: #92400e;
-        margin-bottom: 1.25rem;
-    }
-</style>
-""", unsafe_allow_html=True)
+apply_base_css()
 
 st.markdown('<div class="page-title">Basic AI Chat</div>', unsafe_allow_html=True)
 st.markdown('<div class="page-caption">A friendly AI assistant that chats with you.</div>', unsafe_allow_html=True)

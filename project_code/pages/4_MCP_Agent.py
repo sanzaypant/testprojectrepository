@@ -11,6 +11,8 @@ import asyncio
 import os
 import nest_asyncio
 
+from utils.styles import apply_base_css
+
 nest_asyncio.apply()
 
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -28,58 +30,7 @@ st.set_page_config(
     layout="centered"
 )
 
-st.markdown("""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    #MainMenu, footer { visibility: hidden; }
-    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
-       arrow is always reachable */
-    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
-    [data-testid="stAppDeployButton"] { display: none !important; }
-    .stApp { background-color: #ffffff; }
-    .block-container {
-        padding-top: 2rem !important;
-        padding-bottom: 1rem !important;
-        max-width: 860px !important;
-    }
-    .page-title {
-        font-size: 1.4rem;
-        font-weight: 600;
-        color: #111111;
-        margin-bottom: 0.2rem;
-        letter-spacing: -0.02em;
-    }
-    .page-caption {
-        font-size: 0.85rem;
-        color: #6b7280;
-        margin-bottom: 1.25rem;
-    }
-    .divider {
-        border: none;
-        border-top: 1px solid #e5e7eb;
-        margin: 0 0 1.25rem;
-    }
-    .info-banner {
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        border-radius: 8px;
-        padding: 0.65rem 1rem;
-        font-size: 0.82rem;
-        color: #1d4ed8;
-        margin-bottom: 1.25rem;
-    }
-    .warn-banner {
-        background: #fffbeb;
-        border: 1px solid #fcd34d;
-        border-radius: 8px;
-        padding: 0.65rem 1rem;
-        font-size: 0.82rem;
-        color: #92400e;
-        margin-bottom: 1.25rem;
-    }
-</style>
-""", unsafe_allow_html=True)
+apply_base_css()
 
 st.markdown('<div class="page-title">MCP Chatbot</div>', unsafe_allow_html=True)
 st.markdown('<div class="page-caption">AI agent connected to external tools via the Model Context Protocol.</div>', unsafe_allow_html=True)
@@ -133,6 +84,7 @@ if not st.session_state.mcp_server_url:
     </div>
     """, unsafe_allow_html=True)
 
+    st.markdown('[Follow this Zapier MCP guide to get your MCP Server URL and API key](https://academy.datasciencedojo.com/pages/zapier-mcp-setup)', unsafe_allow_html=True)
     server_url = st.text_input("MCP Server URL", placeholder="https://your-mcp-server.com")
     mcp_api_key = st.text_input("MCP API Key", type="password")
 

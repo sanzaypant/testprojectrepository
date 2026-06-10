@@ -3,6 +3,7 @@ LLM Bootcamp Project - Home Page
 """
 
 import streamlit as st
+from utils.styles import apply_home_css
 
 # ============================================================================
 # PAGE CONFIGURATION
@@ -19,178 +20,7 @@ st.set_page_config(
 # CUSTOM CSS
 # ============================================================================
 
-st.markdown("""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-
-    html, body, [class*="css"] {
-        font-family: 'Inter', sans-serif;
-    }
-
-    #MainMenu, footer { visibility: hidden; }
-    /* keep the header (transparent, no Deploy) so the sidebar expand/collapse
-       arrow is always reachable */
-    [data-testid="stHeader"] { background: transparent !important; box-shadow: none !important; }
-    [data-testid="stAppDeployButton"] { display: none !important; }
-    /* keep the sidebar expand control reachable even with the header hidden */
-    [data-testid="stSidebarCollapsedControl"],
-    [data-testid="collapsedControl"] { visibility: visible !important; }
-
-    .stApp { background-color: #ffffff; }
-
-    .block-container {
-        padding-top: 2.5rem !important;
-        padding-bottom: 1rem !important;
-        max-width: 860px !important;
-    }
-
-    .page-title {
-        font-size: 1.6rem;
-        font-weight: 600;
-        color: #111111;
-        margin-bottom: 0.35rem;
-        letter-spacing: -0.02em;
-        text-align: center;
-    }
-    .page-sub {
-        font-size: 0.9rem;
-        color: #555555;
-        max-width: 500px;
-        margin: 0 auto 1.5rem;
-        line-height: 1.6;
-        text-align: center;
-    }
-
-    .info-banner {
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        border-radius: 8px;
-        padding: 0.75rem 1rem;
-        font-size: 0.82rem;
-        color: #1d4ed8;
-        margin-bottom: 1.75rem;
-        text-align: center;
-    }
-
-    .divider {
-        border: none;
-        border-top: 1px solid #e5e7eb;
-        margin: 0 0 1.5rem;
-    }
-
-    .sec-label {
-        font-size: 0.68rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #9ca3af;
-        margin-bottom: 1rem;
-    }
-
-    /* 2-column grid */
-    .module-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .module-card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 1.25rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .module-number {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 26px;
-        height: 26px;
-        background: #f3f4f6;
-        border-radius: 6px;
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: #6b7280;
-    }
-
-    .module-title {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #111111;
-        margin: 0;
-    }
-
-    .module-desc {
-        font-size: 0.8rem;
-        color: #6b7280;
-        line-height: 1.55;
-        flex: 1;
-    }
-
-    .module-footer {
-        border-top: 1px solid #f3f4f6;
-        padding-top: 0.75rem;
-        margin-top: 0.25rem;
-    }
-
-    /* API section */
-    .api-label {
-        font-size: 0.68rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #9ca3af;
-        margin-bottom: 0.75rem;
-    }
-
-    /* Override Streamlit button inside cards */
-    .stButton > button {
-        background: #eff6ff !important;
-        color: #1d4ed8 !important;
-        border: 1px solid #bfdbfe !important;
-        border-radius: 6px !important;
-        font-size: 0.78rem !important;
-        font-weight: 500 !important;
-        padding: 0.3rem 0.9rem !important;
-        margin: 0 !important;
-        width: auto !important;
-    }
-    .stButton > button:hover {
-        background: #dbeafe !important;
-        border-color: #93c5fd !important;
-    }
-
-    /* Save keys button override */
-    .save-btn > button {
-        background: #111111 !important;
-        color: #ffffff !important;
-        border: none !important;
-        border-radius: 6px !important;
-        font-size: 0.82rem !important;
-        font-weight: 500 !important;
-        padding: 0.45rem 1.2rem !important;
-        width: 100% !important;
-        margin-top: 0.25rem !important;
-    }
-    .save-btn > button:hover {
-        background: #333333 !important;
-    }
-
-    .footer-note {
-        text-align: center;
-        font-size: 0.7rem;
-        color: #d1d5db;
-        padding-top: 0.75rem;
-        border-top: 1px solid #f3f4f6;
-        margin-top: 0.5rem;
-    }
-</style>
-""", unsafe_allow_html=True)
+apply_home_css()
 
 # ============================================================================
 # SESSION STATE
@@ -226,6 +56,7 @@ st.markdown('<div class="api-label">API Keys</div>', unsafe_allow_html=True)
 
 col1, col2 = st.columns(2)
 with col1:
+    st.markdown('[How to get your OpenAI API key](https://academy.datasciencedojo.com/pages/how-to-create-your-own-openai-api-key)', unsafe_allow_html=True)
     openai_input = st.text_input(
         "OpenAI API Key",
         type="password",
@@ -233,6 +64,7 @@ with col1:
         value=st.session_state.openai_key,
     )
 with col2:
+    st.markdown('[How to get your Tavily API key](https://academy.datasciencedojo.com/pages/how-to-create-your-own-tavily-api-key)', unsafe_allow_html=True)
     tavily_input = st.text_input(
         "Tavily API Key",
         type="password",
