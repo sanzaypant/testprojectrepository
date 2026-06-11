@@ -14,7 +14,7 @@ Locate your terminal in Visual Studio Code as shown below:
 
 ## Step 2: Navigate to Project Directory
 
-In the Visual Studio Code terminal, type the following commands one by one.
+In the Visual Studio Code terminal, type the following commands one by one:
 
 ### Command 1: Navigate to `project_code`
 
@@ -42,6 +42,8 @@ Press **Enter** after typing the command.
 
 ![Run Streamlit](https://files.cdn.thinkific.com/file_uploads/1131165/images/192/9b5/863/1763761372808.png)
 
+---
+
 ## Step 3: Open the Application
 
 Click on the **"Open in Browser"** button:
@@ -52,45 +54,51 @@ You will automatically be directed to the **"Home"** page of the LLM project.
 
 ---
 
-# Exploring the Projects
+## Exploring the Projects
 
-The **"Home"** page contains information about all available projects. On
-the **left sidebar**, you will see five projects:
+The **"Home"** page contains information about all available projects. On the
+**left sidebar**, you will see five projects:
 
 1. **Basic Chatbot**
 2. **Chatbot Agent**
-3. **RAG — Retrieval-Augmented Generation**
+3. **Chat with your Data**
 4. **MCP Agent**
 5. **Deep Agent Skill Architecture**
 
-![Home page sidebar](https://files.cdn.thinkific.com/file_uploads/1131165/images/21a/d9d/877/1776786261602.png)
+![Home page sidebar](https://files.cdn.thinkific.com/file_uploads/1131165/images/271/043/b4c/1781199727131.png)
 
 ---
 
-# Connecting API Keys
+## Connecting API Keys
 
-1. Enter your **OpenAI API Key** and **Tavily API Key**, then click
-   **"Save API Keys"**.
+All pages read API keys from the **Home page** — you only need to enter them once.
 
-![API key entry](https://files.cdn.thinkific.com/file_uploads/1131165/images/5e2/436/e26/1776786513915.png)
+1. On the **Home page**, enter your **OpenAI API Key** and **Tavily API Key**, then click **"Save API Keys"**.
+2. All other pages will automatically pick up your saved keys. If a key is missing, a yellow warning banner will appear with a **"Go to Home"** button.
+
+> **Where to get your keys:**
+> - OpenAI API key — [How to create your own OpenAI API key](https://academy.datasciencedojo.com/pages/how-to-create-your-own-openai-api-key)
+> - Tavily API key — [How to create your own Tavily API key](https://academy.datasciencedojo.com/pages/how-to-create-your-own-tavily-api-key)
+
+![API key entry](https://files.cdn.thinkific.com/file_uploads/1131165/images/d22/cde/7cd/1781199959327.png)
 
 ---
 
-# Using Each Scenario
+## Using Each Scenario
 
-## 1. Basic Chatbot
+### 1. Basic Chatbot
 
-### Setup Instructions
+#### Setup Instructions
 
 1. Navigate to the **"Basic Chatbot"** page from the sidebar.
 
-   ![Basic Chatbot page](https://files.cdn.thinkific.com/file_uploads/1131165/images/9bf/e47/192/1776786935737.png)
+   ![Basic Chatbot page](https://files.cdn.thinkific.com/file_uploads/1131165/images/dc6/bd2/0dc/1781200126918.png)
 
-2. Start chatting with your chatbot.
+2. Start chatting with your chatbot!
 
    ![Basic Chatbot conversation](https://files.cdn.thinkific.com/file_uploads/1131165/images/37e/438/6ed/1776786768624.png)
 
-### Example Queries
+#### Example Queries
 
 Try these queries to test the Basic Chatbot:
 
@@ -111,19 +119,21 @@ Try these queries to test the Basic Chatbot:
   - "What are some best practices for coding?"
   - "Suggest ways to improve productivity"
 
-## 2. Chatbot Agent
+---
 
-### Setup Instructions
+### 2. Chatbot Agent
+
+#### Setup Instructions
 
 1. Navigate to the **"Chatbot Agent"** page from the sidebar.
 
-   ![Chatbot Agent page](https://files.cdn.thinkific.com/file_uploads/1131165/images/23e/ed8/258/1776786852616.png)
+   ![Chatbot Agent page](https://files.cdn.thinkific.com/file_uploads/1131165/images/39c/a4b/82d/1781200194142.png)
 
 2. Enter your query in the textbox and press **Enter**.
 
    ![Chatbot Agent query](https://files.cdn.thinkific.com/file_uploads/1131165/images/e3f/ef5/533/1776786985748.png)
 
-### Example Queries
+#### Example Queries
 
 The Chatbot Agent can search the web in real-time. Try these queries:
 
@@ -148,28 +158,29 @@ The Chatbot Agent can search the web in real-time. Try these queries:
   - "What are the best resources to learn about RAG?"
   - "Recommend courses for learning AI agents"
 
-## 3. RAG — Retrieval-Augmented Generation
+---
 
-### Setup Instructions
+### 3. Chat with your Data
+
+#### Setup Instructions
 
 1. Navigate to the **"RAG"** page from the sidebar.
 
-   ![Chat with your Data page](https://files.cdn.thinkific.com/file_uploads/1131165/images/fac/a0f/d4d/1776787053557.png)
+   ![RAG page](https://files.cdn.thinkific.com/file_uploads/1131165/images/868/c72/f88/1781200262074.png)
 
 2. Download the [sample dataset](https://import.cdn.thinkific.com/1131165/KZOO6VnLT7axzYIZBhKJ_paul-graham-essays.pdf).
    More datasets can be found [here](https://academy.datasciencedojo.com/courses/take/final-project-build-a-multi-agent-llm-application/downloads/70461598-datasets).
 
-3. Click **"Browse files"**, select the downloaded document, and click
-   **"Open"**.
+3. Click **"Browse files"**, select the downloaded document, and click **"Open"**.
 
-   ![Browse files](https://files.cdn.thinkific.com/file_uploads/1131165/images/c38/e16/698/1776787084851.png)
+   ![Browse files](https://files.cdn.thinkific.com/file_uploads/1131165/images/d41/ad3/df5/1781200308668.png)
 
-4. Upload the document to process it. Enter your query about the PDF in
-   the textbox and press **Enter**.
+4. Upload the document to process it. Enter your query about the PDF in the
+   textbox and press **Enter**.
 
    ![Upload and query PDF](https://files.cdn.thinkific.com/file_uploads/1131165/images/cad/f2a/038/1776787208251.png)
 
-### Example Queries
+#### Example Queries
 
 For the Paul Graham essays dataset, try these queries:
 
@@ -194,31 +205,30 @@ For the Paul Graham essays dataset, try these queries:
   - "What makes a good idea?"
   - "How to build something people want?"
 
-## 4. MCP Agent
+---
 
-### Setup Instructions
+### 4. MCP Agent
+
+#### Setup Instructions
 
 1. Navigate to the **"MCP Agent"** page from the sidebar.
 
-   ![MCP Agent page](https://files.cdn.thinkific.com/file_uploads/1131165/images/8a6/228/81c/1778706503406.png)
+   ![MCP Agent page](https://files.cdn.thinkific.com/file_uploads/1131165/images/07f/ea2/a79/1781200351777.png)
 
-2. Enter your **OpenAI API Key** (if prompted) and your **MCP Server URL**
-   and **MCP API Key**, then click **"Connect"**.
+2. Enter your **MCP Server URL** and **MCP API Key**, then click **"Connect"**.
 
-   > **Note:** A detailed Zapier MCP guide can be found in the
-   > **"Zapier MCP Setup Guide"** section to help you obtain the MCP
-   > Server URL and MCP API key.
+   > **📌 Note:** Click the **"Follow this Zapier MCP guide to get your MCP Server URL
+   > and API key"** link shown on the page to get step-by-step setup instructions.
 
-   ![MCP server configuration](https://files.cdn.thinkific.com/file_uploads/1131165/images/342/d43/485/1778706415291.png)
+   ![MCP server configuration](https://files.cdn.thinkific.com/file_uploads/1131165/images/2d2/c76/b24/1781200399327.png)
 
 3. Enter your query in the textbox and press **Enter**.
 
    ![MCP Agent query](https://files.cdn.thinkific.com/file_uploads/1131165/images/eb0/bc7/fc9/1776787561196.png)
 
-### Example Queries
+#### Example Queries
 
-The MCP Agent can interact with external tools and services. Try these
-queries:
+The MCP Agent can interact with external tools and services. Try these queries:
 
 - **Task automation:**
   - "Create a new task in my project management tool"
@@ -241,30 +251,47 @@ queries:
   - "Find recent articles about AI and create a summary"
   - "Get weather forecast and add it to my calendar"
 
-## 5. Deep Agent Skill Architecture
+---
 
-### Setup Instructions
+### 5. Deep Agent Skill Architecture
+
+#### Setup Instructions
 
 1. Navigate to the **"Deep Agent Skill Architecture"** page from the sidebar.
-2. Make sure your **OpenAI API Key** is saved on the Home page.
-3. (Optional) Upload a file to the workspace — `.xlsx`, `.csv`, `.pdf`,
-   `.docx`, or `.txt` — using the uploader near the top of the page.
-4. Type a request in the chat box and press **Enter**.
 
-The Deep Agent is built on the **deepagents** harness. It plans its work
-(you can expand **"Agent plan (todos)"** to watch the plan), reads and writes
-files in a private workspace, and loads **Skills** on demand. The four
-bundled skills are shown in the left sidebar:
+   ![Deep Agent page in sidebar](https://files.cdn.thinkific.com/file_uploads/1131165/images/91e/09a/85a/1781200661595.png)
 
-- **Excel spreadsheet** — create and read `.xlsx` workbooks.
-- **Word document** — create and read `.docx` documents.
-- **PDF extract** — pull text out of uploaded PDFs.
-- **Data analysis** — summary statistics for CSV/Excel data.
+2. Make sure your **OpenAI API Key** is saved on the Home page. The agent will
+   show a warning banner if the key is missing.
 
-Any file the agent creates appears under **"Workspace files"** with a
-**Download** button.
+3. Upload a file to the workspace using the uploader near the top of the page.
+   Supported formats: `.xlsx`, `.csv`, `.pdf`, `.docx`, or `.txt`.
 
-### Example Queries
+   ![Deep Agent file uploader](https://files.cdn.thinkific.com/file_uploads/1131165/images/4aa/991/420/1781200714320.png)
+
+The Deep Agent is built on the **deepagents** harness. It loads **Skills** on
+demand — the four bundled skills are shown in the left sidebar:
+
+- **Excel spreadsheet** — create and read `.xlsx` workbooks
+- **Word document** — create and read `.docx` documents
+- **PDF extract** — pull text out of uploaded PDFs
+- **Data analysis** — summary statistics for CSV/Excel data
+
+![Deep Agent skills panel](https://files.cdn.thinkific.com/file_uploads/1131165/images/f89/b98/4de/1781200931423.png)
+
+4. Type your request in the chat box and press **Enter**. The agent will plan
+   its work — expand **"Agent plan (todos)"** to watch it think.
+
+   ![Deep Agent chat interface](https://files.cdn.thinkific.com/file_uploads/1131165/images/526/ef7/cd1/1781203079382.png)
+
+   ![Deep Agent plan todos](https://files.cdn.thinkific.com/file_uploads/1131165/images/269/142/692/1781202957971.png)
+
+5. Any file the agent creates appears under **"Workspace files"** with a
+   **Download** button.
+
+   ![Deep Agent workspace files panel](https://files.cdn.thinkific.com/file_uploads/1131165/images/f55/913/177/1781203033028.png)
+
+#### Example Queries
 
 - **Create files:**
   - "Build an Excel file with a 'Budget' sheet: Category, Planned, Actual for
@@ -280,17 +307,18 @@ Any file the agent creates appears under **"Workspace files"** with a
   - "Extract the figures from this PDF and put them into an Excel sheet."
   - "Analyze this dataset, then write a short Word report of the findings."
 
-> **Note:** The first message may take a little longer while the agent plans
-> and loads the relevant skill. Each created file can be downloaded from the
-> **Workspace files** panel.
+> **📌 Note:** The first message may take a little longer while the agent plans
+> and loads the relevant skill. Watch for **"Loaded skill: \<skill-name\>"** in
+> the Steps panel to confirm which skill was activated. Each created file can be
+> downloaded from the **Workspace files** panel.
 
-### Adding your own Skill
+#### Adding Your Own Skill
 
 Skills are **plug-and-play** — just drop a folder into `project_code/skills/`
 and the app handles the rest. No code changes are needed for skills that use the
 tools the agent already has.
 
-1. **Create the folder + file:**
+1. **Create the folder and file:**
    `project_code/skills/<your-skill-name>/SKILL.md`
 
 2. **Write `SKILL.md`** — YAML frontmatter (`name` + `description`) followed by
@@ -307,30 +335,27 @@ tools the agent already has.
    # My Skill
 
    Step-by-step instructions the agent should follow for this kind of task,
-   including which tools to call (e.g. `create_word`, `read_pdf`, or the built-in
-   `write_file` / `read_file`).
+   including which tools to call (e.g. create_word, read_pdf, or the built-in
+   write_file / read_file).
    ```
 
-3. **Restart** the app (`Ctrl+C`, then `streamlit run Home.py`) — or just reload
-   the page in a fresh session.
+3. **Restart** the app (`Ctrl+C`, then `streamlit run Home.py`) — or reload the
+   page in a fresh session.
 
-That's it. The skill will automatically:
+The skill will automatically:
 
-- appear in the **Skills** panel (click it to read its instructions),
-- be discovered by the deepagents backend,
-- get routed to the matching request (based on its `description`), and
-- load into the agent's context when relevant — you'll see `📖 Loaded skill:
-  <your-skill-name>` in the **Steps it took** panel.
+- Appear in the **Skills** panel (click it to read its instructions)
+- Be discovered by the deepagents backend
+- Get routed to matching requests based on its `description`
+- Load into the agent's context when relevant — you'll see **📖 Loaded skill:
+  \<your-skill-name\>** in the Steps panel
 
-> **Tip — the `description` matters most.** Matching is driven by the words in
-> your `description`, so make it specific (mention the file types, actions, and
-> terms users will say).
+> **💡 Tip:** The `description` field matters most. Make it specific — mention
+> the file types, actions, and terms users will say.
 
 ---
 
-# Troubleshooting
-
-## Common Issues
+## Troubleshooting
 
 ### Terminal not found
 
@@ -340,7 +365,7 @@ That's it. The skill will automatically:
 
 ### Application won't start
 
-- Make sure you're in the correct directory (`cd ~/final_bootcamp_project/project_code`).
+- Make sure you're in the correct directory (`cd ~/llm_final_project/project_code`).
 - Check that all requirements are installed (`pip3 install -r requirements.txt`).
 - Verify Python 3 is installed (`python3 --version`).
 
@@ -352,20 +377,20 @@ That's it. The skill will automatically:
 
 ---
 
-# Additional Tips
+## Additional Tips
 
-## Stopping the Application
+### Stopping the Application
 
 - Press `Ctrl+C` in the terminal to stop Streamlit.
 - You can restart anytime with `streamlit run Home.py`.
 
-## Switching Between Pages
+### Switching Between Pages
 
 - Use the sidebar to navigate between different pages.
 - No need to restart the application.
 - Your API keys remain connected.
 
-## Best Practices
+### Best Practices
 
 - Test with simple queries first.
 - Read the response carefully.
