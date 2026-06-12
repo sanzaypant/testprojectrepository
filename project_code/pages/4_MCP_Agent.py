@@ -84,7 +84,7 @@ if not st.session_state.mcp_server_url:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown('[Follow this Zapier MCP guide to get your MCP Server URL and API key](https://academy.datasciencedojo.com/pages/zapier-mcp-setup)', unsafe_allow_html=True)
+    st.markdown('[Follow this Zapier MCP guide to get your MCP Server URL and API key](https://academy.datasciencedojo.com/courses/take/final-project-build-a-multi-agent-llm-application/texts/74490959-zapier-mcp-setup-guide)', unsafe_allow_html=True)
     server_url = st.text_input("MCP Server URL", placeholder="https://your-mcp-server.com")
     mcp_api_key = st.text_input("MCP API Key", type="password")
 

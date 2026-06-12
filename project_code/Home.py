@@ -64,7 +64,7 @@ with col1:
         value=st.session_state.openai_key,
     )
 with col2:
-    st.markdown('[How to get your Tavily API key](https://academy.datasciencedojo.com/pages/how-to-create-your-own-tavily-api-key)', unsafe_allow_html=True)
+    st.markdown('[How to get your Tavily API key](https://academy.datasciencedojo.com/courses/take/final-project-build-a-multi-agent-llm-application/texts/69077479-tavily-search-api-key-setup-guide)', unsafe_allow_html=True)
     tavily_input = st.text_input(
         "Tavily API Key",
         type="password",
