@@ -9,6 +9,7 @@ Basic Chatbot with LangGraph
 import streamlit as st
 from langchain_openai import ChatOpenAI
 from utils.styles import apply_base_css
+from utils.formatting import render_assistant_text
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
@@ -135,7 +136,10 @@ if not st.session_state.messages:
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
-        st.write(message["content"])
+        if message["role"] == "assistant":
+            render_assistant_text(message["content"])
+        else:
+            st.write(message["content"])
 
 
 # =============================================================================
@@ -161,5 +165,5 @@ if user_input:
             result = st.session_state.chatbot.invoke({"messages": messages})
             response = result["messages"][-1].content
 
-            st.write(response)
+            render_assistant_text(response)
             st.session_state.messages.append({"role": "assistant", "content": response})

@@ -7,39 +7,13 @@ Chatbot Agent - AI agent with live web search via Tavily.
 # =============================================================================
 
 import streamlit as st
-import html
-import re
 import os
 
 from utils.styles import apply_base_css
+from utils.formatting import render_assistant_text as _render_assistant_text
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 from langchain.agents import create_agent
-
-_MD_LINK = re.compile(r"\[([^\]]*)\]\(([^)]*)\)")
-
-
-def _render_assistant_text(text: str) -> None:
-    text = text or ""
-    parts: list[str] = []
-    last = 0
-    for m in _MD_LINK.finditer(text):
-        parts.append(html.escape(text[last : m.start()]))
-        label, raw_url = m.group(1), m.group(2).strip()
-        if raw_url.startswith(("http://", "https://")):
-            href = html.escape(raw_url, quote=True)
-            parts.append(
-                f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
-                f"{html.escape(label)}</a>"
-            )
-        else:
-            parts.append(html.escape(m.group(0)))
-        last = m.end()
-    parts.append(html.escape(text[last:]))
-    st.markdown(
-        f'<div style="white-space: pre-wrap;">{"".join(parts)}</div>',
-        unsafe_allow_html=True,
-    )
 
 
 # =============================================================================

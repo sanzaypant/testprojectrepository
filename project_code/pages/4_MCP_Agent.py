@@ -12,6 +12,7 @@ import os
 import nest_asyncio
 
 from utils.styles import apply_base_css
+from utils.formatting import render_assistant_text
 
 nest_asyncio.apply()
 
@@ -178,7 +179,10 @@ if not st.session_state.mcp_messages:
 
 for message in st.session_state.mcp_messages:
     with st.chat_message(message["role"]):
-        st.write(message["content"])
+        if message["role"] == "assistant":
+            render_assistant_text(message["content"])
+        else:
+            st.write(message["content"])
 
 
 # =============================================================================
@@ -203,7 +207,7 @@ if user_input:
             try:
                 response = asyncio.get_event_loop().run_until_complete(run_agent())
                 response_text = response["messages"][-1].content
-                st.write(response_text)
+                render_assistant_text(response_text)
                 st.session_state.mcp_messages.append({
                     "role": "assistant",
                     "content": response_text

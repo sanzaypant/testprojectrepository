@@ -10,6 +10,7 @@ import streamlit as st
 import os
 
 from utils.styles import apply_base_css
+from utils.formatting import render_assistant_text
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_community.document_loaders import PyPDFLoader
@@ -153,7 +154,10 @@ if st.session_state.vector_store:
 
     for message in st.session_state.rag_messages:
         with st.chat_message(message["role"]):
-            st.write(message["content"])
+            if message["role"] == "assistant":
+                render_assistant_text(message["content"])
+            else:
+                st.write(message["content"])
 
     user_input = st.chat_input("Ask a question about your documents...")
 
@@ -181,7 +185,7 @@ if st.session_state.vector_store:
                     )
                     response_text = response.content
 
-                st.write(response_text)
+                render_assistant_text(response_text)
                 st.session_state.rag_messages.append({
                     "role": "assistant",
                     "content": response_text

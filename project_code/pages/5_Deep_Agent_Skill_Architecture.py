@@ -41,6 +41,7 @@ from deepagents import create_deep_agent
 from deepagents.backends import FilesystemBackend
 
 from utils.styles import apply_deep_agent_css
+from utils.formatting import render_assistant_text
 
 
 def _dbg(*parts):
@@ -795,7 +796,10 @@ with col_chat:
                 with st.expander(f"🔧 Steps it took ({len(message['steps'])})", expanded=False):
                     for s in message["steps"]:
                         st.markdown(f"- {s}")
-            st.write(message["content"])
+            if message["role"] == "assistant":
+                render_assistant_text(message["content"])
+            else:
+                st.write(message["content"])
 
 
 # =============================================================================
@@ -874,7 +878,7 @@ if user_input:
                               + (f" · skills: {', '.join(applied)}" if applied else ""),
                               state="complete", expanded=False)
                 response_text = response_text or "(the agent finished without a textual reply)"
-                st.write(response_text)
+                render_assistant_text(response_text)
                 st.session_state.da_messages.append(
                     {"role": "assistant", "content": response_text, "steps": steps_log})
             except Exception as e:
