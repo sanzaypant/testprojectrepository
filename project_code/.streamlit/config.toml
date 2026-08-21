@@ -4,3 +4,6 @@ backgroundColor = "#ffffff"
 primaryColor = "#1d4ed8"
 textColor = "#111111"
 secondaryBackgroundColor = "#f3f4f6"
+[server]
+enableXsrfProtection = false
+enableCORS = false
