@@ -275,8 +275,17 @@ _DEEP_AGENT_CSS = """
     /* wider than default so the chat + side panel fit comfortably */
     .block-container {
         padding-top: 1.6rem !important;
-        padding-bottom: 7rem !important;
+        padding-bottom: 2rem !important;
         max-width: 1150px !important;
+    }
+    /* Chat input is inside the left column (not the page bottom dock), so keep
+       it full-width within that column — aligns with the bot avatar x-axis. */
+    [data-testid="stChatInput"],
+    .stChatInput {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
     }
     /* Header */
     .da-title {

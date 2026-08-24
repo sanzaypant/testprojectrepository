@@ -2,8 +2,8 @@
 Deep Agent — a LangChain `deepagents` harness with planning, a file workspace,
 and progressively-disclosed Skills (Excel, Word, PDF, data analysis).
 
-UI: wide two-column layout — a chat column and a live side panel (Files with
-preview, Plan/todos, and clickable Skills).
+UI: wide two-column layout — a chat column (messages + input aligned under the
+bot avatar) and a live side panel (Files with preview, Plan/todos, and clickable Skills).
 
 Design notes:
 - Files are not auto-surfaced to the model, so each turn we inject the current
@@ -521,6 +521,7 @@ with st.sidebar:
         st.session_state.da_todos = []
         st.session_state.da_last_trace = []
         st.session_state.da_last_skill_reads = []
+        st.session_state.pop("da_pending", None)
         st.rerun()
     if st.button("Clear workspace", use_container_width=True):
         shutil.rmtree(WORKSPACE, ignore_errors=True)
@@ -528,6 +529,7 @@ with st.sidebar:
                   "da_seen_files", "da_uploaded"):
             st.session_state[k] = []
         st.session_state.da_agent = None
+        st.session_state.pop("da_pending", None)
         st.rerun()
     if st.button("Home", use_container_width=True):
         st.switch_page("Home.py")
@@ -763,6 +765,9 @@ def _render_debug():
 # =============================================================================
 # LAYOUT: chat (left) + side panel (right)
 # =============================================================================
+# chat_input lives inside the chat column (not the page-level bottom dock) so it
+# shares the same x-axis as the bot avatar. A fixed-height scroll area keeps the
+# input pinned under the messages.
 
 col_chat, col_panel = st.columns([1.85, 1], gap="large")
 
@@ -788,103 +793,100 @@ with col_panel:
     _render_debug()
 
 with col_chat:
-    for message in st.session_state.da_messages:
-        if not message["content"]:
-            continue
-        with st.chat_message(message["role"]):
-            if message.get("steps"):
-                with st.expander(f"🔧 Steps it took ({len(message['steps'])})", expanded=False):
-                    for s in message["steps"]:
-                        st.markdown(f"- {s}")
-            if message["role"] == "assistant":
-                render_assistant_text(message["content"])
-            else:
-                st.write(message["content"])
+    with st.container(height=560, border=False):
+        for message in st.session_state.da_messages:
+            if not message["content"]:
+                continue
+            with st.chat_message(message["role"]):
+                if message.get("steps"):
+                    with st.expander(f"🔧 Steps it took ({len(message['steps'])})", expanded=False):
+                        for s in message["steps"]:
+                            st.markdown(f"- {s}")
+                if message["role"] == "assistant":
+                    render_assistant_text(message["content"])
+                else:
+                    st.write(message["content"])
 
+        pending = st.session_state.pop("da_pending", None)
+        if pending:
+            with st.chat_message("assistant"):
+                status = st.status("Planning and working…", expanded=True)
+                response_text, steps = "", 0
+                skill_reads, trace, steps_log = [], [], []
+                try:
+                    agent_msgs = [dict(m) for m in st.session_state.da_messages]
+                    files = _workspace_files()
+                    matched = _match_skills(pending, files)
 
-# =============================================================================
-# USER INPUT  (docks to the bottom)
-# =============================================================================
+                    ctx = ["Workspace files: " + (", ".join(files) if files else "(none)")
+                           + ". Use these EXACT filenames — never invent one."]
+                    for sk in matched:
+                        body = _load_skill_body(sk)
+                        if body:
+                            ctx.append(f"=== Skill loaded: {sk} (follow these instructions) ===\n{body}")
+                    prefix = "[Context for this task]\n" + "\n\n".join(ctx) + "\n\n[User request]\n"
+                    if agent_msgs and agent_msgs[-1]["role"] == "user":
+                        agent_msgs[-1] = {**agent_msgs[-1], "content": prefix + agent_msgs[-1]["content"]}
 
-user_input = st.chat_input("Ask the deep agent to build or analyze something...")
+                    for sk in matched:
+                        status.write(f"📖 Loaded skill: {sk}")
+                        steps_log.append(f"📖 Loaded skill: {sk}")
+                    _dbg("=== new turn === user:", pending, "| files:", files, "| skills:", matched)
 
-if user_input:
-    st.session_state.da_messages.append({"role": "user", "content": user_input})
-    with col_chat:
-        with st.chat_message("user"):
-            st.write(user_input)
-        with st.chat_message("assistant"):
-            status = st.status("Planning and working…", expanded=True)
-            response_text, steps = "", 0
-            skill_reads, trace, steps_log = [], [], []
-            try:
-                agent_msgs = [dict(m) for m in st.session_state.da_messages]
-                files = _workspace_files()
-                matched = _match_skills(user_input, files)
+                    for chunk in st.session_state.da_agent.stream(
+                            {"messages": agent_msgs},
+                            config={"recursion_limit": 100}, stream_mode="updates"):
+                        for _node, update in chunk.items():
+                            if not isinstance(update, dict):
+                                continue
+                            _dbg("node:", _node, "| keys:", list(update.keys()))
+                            if update.get("todos"):
+                                st.session_state.da_todos = update["todos"]
+                            msgs = update.get("messages", []) or []
+                            for m in msgs:
+                                for tc in (getattr(m, "tool_calls", None) or []):
+                                    nm = tc.get("name") if isinstance(tc, dict) else getattr(tc, "name", "")
+                                    ar = tc.get("args", {}) if isinstance(tc, dict) else getattr(tc, "args", {})
+                                    _dbg("  TOOL CALL ->", nm, "|", json.dumps(ar, default=str)[:300])
+                                    trace.append(("call", nm, json.dumps(ar, default=str)[:300]))
+                                    if nm == "read_file":
+                                        p = str((ar or {}).get("file_path") or (ar or {}).get("path") or "")
+                                        if "/skills/" in p and p.endswith("SKILL.md"):
+                                            skill_reads.append(p.split("/skills/")[1].split("/")[0])
+                                if getattr(m, "type", "") == "tool":
+                                    prev = (m.content if isinstance(m.content, str) else str(m.content))
+                                    _dbg("  TOOL RESULT <-", getattr(m, "name", "?"), "|", prev[:200].replace("\n", " "))
+                                    trace.append(("result", getattr(m, "name", "?"), prev[:200]))
+                            for icon, text in _events_from_messages(msgs):
+                                steps += 1
+                                status.write(f"{icon} {text}")
+                                status.update(label=text)
+                                steps_log.append(f"{icon} {text}")
+                            for m in msgs:
+                                ans = _final_answer(m)
+                                if ans:
+                                    response_text = ans
 
-                ctx = ["Workspace files: " + (", ".join(files) if files else "(none)")
-                       + ". Use these EXACT filenames — never invent one."]
-                for sk in matched:
-                    body = _load_skill_body(sk)
-                    if body:
-                        ctx.append(f"=== Skill loaded: {sk} (follow these instructions) ===\n{body}")
-                prefix = "[Context for this task]\n" + "\n\n".join(ctx) + "\n\n[User request]\n"
-                if agent_msgs and agent_msgs[-1]["role"] == "user":
-                    agent_msgs[-1] = {**agent_msgs[-1], "content": prefix + agent_msgs[-1]["content"]}
+                    applied = sorted(set(skill_reads) | set(matched))
+                    st.session_state.da_last_trace = trace
+                    st.session_state.da_last_skill_reads = applied
+                    status.update(label=f"Done · {steps} step(s)"
+                                  + (f" · skills: {', '.join(applied)}" if applied else ""),
+                                  state="complete", expanded=False)
+                    response_text = response_text or "(the agent finished without a textual reply)"
+                    render_assistant_text(response_text)
+                    st.session_state.da_messages.append(
+                        {"role": "assistant", "content": response_text, "steps": steps_log})
+                except Exception as e:
+                    status.update(label="Error", state="error")
+                    _dbg("ERROR:", repr(e))
+                    st.error(f"Error: {type(e).__name__}: {e}")
+                    st.session_state.da_messages.append(
+                        {"role": "assistant", "content": f"Error: {type(e).__name__}: {e}"})
+            st.rerun()
 
-                for sk in matched:
-                    status.write(f"📖 Loaded skill: {sk}")
-                    steps_log.append(f"📖 Loaded skill: {sk}")
-                _dbg("=== new turn === user:", user_input, "| files:", files, "| skills:", matched)
-
-                for chunk in st.session_state.da_agent.stream(
-                        {"messages": agent_msgs},
-                        config={"recursion_limit": 100}, stream_mode="updates"):
-                    for _node, update in chunk.items():
-                        if not isinstance(update, dict):
-                            continue
-                        _dbg("node:", _node, "| keys:", list(update.keys()))
-                        if update.get("todos"):
-                            st.session_state.da_todos = update["todos"]
-                        msgs = update.get("messages", []) or []
-                        for m in msgs:
-                            for tc in (getattr(m, "tool_calls", None) or []):
-                                nm = tc.get("name") if isinstance(tc, dict) else getattr(tc, "name", "")
-                                ar = tc.get("args", {}) if isinstance(tc, dict) else getattr(tc, "args", {})
-                                _dbg("  TOOL CALL ->", nm, "|", json.dumps(ar, default=str)[:300])
-                                trace.append(("call", nm, json.dumps(ar, default=str)[:300]))
-                                if nm == "read_file":
-                                    p = str((ar or {}).get("file_path") or (ar or {}).get("path") or "")
-                                    if "/skills/" in p and p.endswith("SKILL.md"):
-                                        skill_reads.append(p.split("/skills/")[1].split("/")[0])
-                            if getattr(m, "type", "") == "tool":
-                                prev = (m.content if isinstance(m.content, str) else str(m.content))
-                                _dbg("  TOOL RESULT <-", getattr(m, "name", "?"), "|", prev[:200].replace("\n", " "))
-                                trace.append(("result", getattr(m, "name", "?"), prev[:200]))
-                        for icon, text in _events_from_messages(msgs):
-                            steps += 1
-                            status.write(f"{icon} {text}")
-                            status.update(label=text)
-                            steps_log.append(f"{icon} {text}")
-                        for m in msgs:
-                            ans = _final_answer(m)
-                            if ans:
-                                response_text = ans
-
-                applied = sorted(set(skill_reads) | set(matched))
-                st.session_state.da_last_trace = trace
-                st.session_state.da_last_skill_reads = applied
-                status.update(label=f"Done · {steps} step(s)"
-                              + (f" · skills: {', '.join(applied)}" if applied else ""),
-                              state="complete", expanded=False)
-                response_text = response_text or "(the agent finished without a textual reply)"
-                render_assistant_text(response_text)
-                st.session_state.da_messages.append(
-                    {"role": "assistant", "content": response_text, "steps": steps_log})
-            except Exception as e:
-                status.update(label="Error", state="error")
-                _dbg("ERROR:", repr(e))
-                st.error(f"Error: {type(e).__name__}: {e}")
-                st.session_state.da_messages.append(
-                    {"role": "assistant", "content": f"Error: {type(e).__name__}: {e}"})
-    st.rerun()
+    user_input = st.chat_input("Ask the deep agent to build or analyze something...")
+    if user_input:
+        st.session_state.da_messages.append({"role": "user", "content": user_input})
+        st.session_state.da_pending = user_input
+        st.rerun()
