@@ -24,6 +24,24 @@ _BASE_CSS = """
         padding-bottom: 1rem !important;
         max-width: 860px !important;
     }
+    /* Keep the docked chat box on the same horizontal grid as the page body. */
+    [data-testid="stBottomBlockContainer"] {
+        width: 100% !important;
+        max-width: 860px !important;
+        margin-inline: auto !important;
+        box-sizing: border-box !important;
+    }
+    [data-testid="stBottomBlockContainer"] [data-testid="stChatInput"],
+    [data-testid="stBottomBlockContainer"] .stChatInput {
+        width: 100% !important;
+        max-width: none !important;
+        margin-inline: 0 !important;
+    }
+    @media (max-width: 860px) {
+        [data-testid="stBottomBlockContainer"] {
+            max-width: 100% !important;
+        }
+    }
     .page-title {
         font-size: 1.4rem;
         font-weight: 600;
